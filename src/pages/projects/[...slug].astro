@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPublishedProjects, statusLabel, postsForProject } from '../../lib/projects';
+import { getPublishedPosts, formatDate, isoDate } from '../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const projects = await getPublishedProjects();
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const posts = await getPublishedPosts();
+const logEntries = postsForProject(posts, project.id);
+---
+
+<BaseLayout title={project.data.title} description={project.data.description}>
+  <article>
+    <header>
+      <h1>{project.data.title}</h1>
+      <p class="post-meta">
+        <span class={`project-status status-${project.data.status}`}>
+          {statusLabel(project.data.status)}
+        </span>
+        {' '}&middot; started{' '}
+        <time datetime={isoDate(project.data.started)}>
+          {formatDate(project.data.started)}
+        </time>
+        {project.data.draft && <span class="draft-badge">Draft</span>}
+      </p>
+      {
+        project.data.repo && (
+          <p class="post-meta">
+            <a href={project.data.repo}>{project.data.repo}</a>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <h2>Log</h2>
+
+  {
+    logEntries.length > 0 ? (
+      <PostList posts={logEntries} headingLevel={3} showProject={false} />
+    ) : (
+      <p>No entries yet.</p>
+    )
+  }
+
+  <hr />
+
+  <p><a href="/projects/">&larr; All projects</a></p>
+</BaseLayout>

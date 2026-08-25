@@ -1,0 +1,61 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, formatDate, isoDate } from '../../lib/posts';
+import { resolveProject } from '../../lib/projects';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+// undefined when the post has no project, or when its project is still a draft.
+const project = await resolveProject(post);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedDate={post.data.date}
+>
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={isoDate(post.data.date)}>
+          {formatDate(post.data.date)}
+        </time>
+        {
+          post.data.tags && post.data.tags.length > 0 && (
+            <span class="tag-list"> &middot; {post.data.tags.join(', ')}</span>
+          )
+        }
+        {post.data.draft && <span class="draft-badge">Draft</span>}
+      </p>
+      {
+        project && (
+          <p class="post-meta">
+            Part of <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <hr />
+
+  <p><a href="/blog/">&larr; All posts</a></p>
+</BaseLayout>

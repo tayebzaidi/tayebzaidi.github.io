@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedProjects, statusLabel, postsForProject } from '../../lib/projects';
+import { getPublishedPosts } from '../../lib/posts';
+
+const projects = await getPublishedProjects();
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Selected projects and code."
+>
+  <h1>Projects</h1>
+
+  <p class="page-lede">Projects I have spent my time on.</p>
+
+  {
+    projects.length > 0 ? (
+      projects.map((project) => {
+        const logCount = postsForProject(posts, project.id).length;
+        return (
+          <article class="project">
+            <h2>
+              <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            </h2>
+            <p class="post-meta">
+              <span class={`project-status status-${project.data.status}`}>
+                {statusLabel(project.data.status)}
+              </span>
+              {logCount > 0 && (
+                <span>
+                  {' '}
+                  &middot; {logCount} {logCount === 1 ? 'entry' : 'entries'}
+                </span>
+              )}
+              {project.data.draft && <span class="draft-badge">Draft</span>}
+            </p>
+            <p>{project.data.description}</p>
+          </article>
+        );
+      })
+    ) : (
+      <p>Nothing here yet.</p>
+    )
+  }
+</BaseLayout>

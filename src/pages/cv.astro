@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  profile,
+  summary,
+  education,
+  experience,
+  publications,
+  awards,
+  service,
+  activities,
+  skills,
+  interests,
+} from '../data/cv';
+import {
+  dateRange,
+  highlightAuthor,
+  byYearDesc,
+  present,
+  type Publication,
+} from '../lib/cv';
+
+// Rendered in this order, with headings written for a reader rather than for
+// the shape of the data file.
+const publicationSections: { heading: string; id: string; items: Publication[] }[] = [
+  { heading: 'Peer-reviewed articles', id: 'peer-reviewed', items: publications.refereed },
+  { heading: 'Under review', id: 'under-review', items: publications.underReview },
+  { heading: 'Conference proceedings', id: 'proceedings', items: publications.proceedings },
+  { heading: 'Book chapters', id: 'book-chapters', items: publications.bookChapters },
+  {
+    heading: 'Conference abstracts and presentations',
+    id: 'abstracts',
+    items: publications.abstracts,
+  },
+].map((section) => ({
+  ...section,
+  // Sort a copy — never reorder the imported data in place.
+  items: [...section.items].sort(byYearDesc),
+}));
+---
+
+<BaseLayout title="CV" description={profile.tagline}>
+  <div class="cv-header">
+    <h1>Curriculum Vitae</h1>
+    <p class="download-link"><a href={profile.pdf}>Download PDF</a></p>
+  </div>
+
+  <p class="cv-contact-line">
+    {profile.location} &middot;{' '}
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+  </p>
+
+  <section aria-labelledby="summary">
+    <h2 id="summary">Summary</h2>
+    <p>{summary}</p>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    {
+      education.map((entry) => {
+        const { start, end } = dateRange(entry.start, entry.end);
+        return (
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>{entry.institution}</h3>
+              <span class="cv-dates">
+                {start.datetime ? (
+                  <time datetime={start.datetime}>{start.text}</time>
+                ) : (
+                  start.text
+                )}
+                {' – '}
+                {end.datetime ? (
+                  <time datetime={end.datetime}>{end.text}</time>
+                ) : (
+                  end.text
+                )}
+              </span>
+            </div>
+            <p class="cv-org">
+              {entry.credential} &middot; {entry.location}
+            </p>
+            {present(entry.detail) && <p class="cv-detail">{entry.detail}</p>}
+          </div>
+        );
+      })
+    }
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    {
+      experience.map((org) => (
+        <div class="cv-org-block">
+          <div class="cv-entry-head">
+            <h3>{org.org}</h3>
+            <span class="cv-dates">{org.location}</span>
+          </div>
+
+          {org.roles.map((role) => {
+            const { start, end } = dateRange(role.start, role.end);
+            const dates = (
+              <span class="cv-dates">
+                {start.datetime ? (
+                  <time datetime={start.datetime}>{start.text}</time>
+                ) : (
+                  start.text
+                )}
+                {' – '}
+                {end.datetime ? (
+                  <time datetime={end.datetime}>{end.text}</time>
+                ) : (
+                  end.text
+                )}
+              </span>
+            );
+
+            return (
+              <div class="cv-role">
+                {/* A single role needs no second heading level — fold its
+                    title into a paragraph so the hierarchy stays h2 > h3. */}
+                {org.roles.length === 1 ? (
+                  <p class="cv-role-head">
+                    <span class="cv-role-title">{role.title}</span>
+                    {dates}
+                  </p>
+                ) : (
+                  <div class="cv-entry-head">
+                    <h4>{role.title}</h4>
+                    {dates}
+                  </div>
+                )}
+                <ul>
+                  {role.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="publications">
+    <h2 id="publications">Publications</h2>
+    {
+      publicationSections.map((section) => (
+        <div class="pub-section">
+          <h3 id={section.id}>{section.heading}</h3>
+          <ul class="pub-list">
+            {section.items.map((pub) => (
+              <li class="publication">
+                <span set:html={highlightAuthor(pub.authors)} />.{' '}
+                {present(pub.url) ? (
+                  <a href={pub.url}>{pub.title}</a>
+                ) : (
+                  <span>{pub.title}</span>
+                )}
+                . <span class="venue">{pub.venue}</span>
+                {pub.year != null && <span>, {pub.year}</span>}.
+                {present(pub.note) && <span class="pub-note"> {pub.note}.</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section aria-labelledby="awards">
+    <h2 id="awards">Awards</h2>
+    <ul class="plain-list">
+      {
+        awards.map((award) => (
+          <li class="cv-entry">
+            <strong>{award.title}</strong>
+            {award.year != null && (
+              <span class="cv-dates">
+                {' '}
+                <time datetime={String(award.year)}>{award.year}</time>
+              </span>
+            )}
+            {present(award.body) && <p class="cv-detail">{award.body}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="service">
+    <h2 id="service">Service</h2>
+    <ul class="plain-list">
+      {
+        service.map((item) => (
+          <li>
+            <strong>{item.role}</strong>
+            {present(item.body) && <span> &middot; {item.body}</span>}
+            {present(item.period) && (
+              <span class="cv-dates"> {item.period}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="activities">
+    <h2 id="activities">Activities</h2>
+    <ul class="plain-list">
+      {
+        activities.map((item) => (
+          <li class="cv-entry">
+            <strong>{item.title}</strong>
+            {present(item.body) && <p class="cv-detail">{item.body}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skill-group">
+      {
+        skills.map((group) => (
+          <>
+            <dt>{group.group}</dt>
+            <dd>{group.items.join(', ')}</dd>
+          </>
+        ))
+      }
+      {
+        interests.length > 0 && (
+          <>
+            <dt>Interests</dt>
+            <dd>{interests.join(', ')}</dd>
+          </>
+        )
+      }
+    </dl>
+  </section>
+</BaseLayout>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { profile } from '../data/cv';
+import { present } from '../lib/cv';
+
+const recentPosts = (await getPublishedPosts()).slice(0, 3);
+const activeLinks = profile.links.filter((link) => present(link.url));
+
+// JSON-LD Person schema. sameAs only lists links that actually exist, so an
+// unfilled profile URL never ships as an empty string.
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  email: `mailto:${profile.email}`,
+  description: profile.tagline,
+  url: 'https://tayebzaidi.com/',
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Northwestern University',
+  },
+  ...(activeLinks.length > 0
+    ? { sameAs: activeLinks.map((link) => link.url) }
+    : {}),
+};
+---
+
+<BaseLayout>
+  <h1>Tayeb Zaidi</h1>
+
+  <p>
+    I&rsquo;m a PhD student in biomedical engineering at Northwestern, working on
+    MRI safety for people with active implanted medical devices (e.g. deep brain
+    stimulators, spinal cord stimulators, and pacemakers). The work runs from
+    computational electromagnetics through building actual lead prototypes and
+    experimentally validating results at 1.5&nbsp;T and 3&nbsp;T.
+  </p>
+
+  <p>
+    Before Northwestern I worked for five years at the FDA&rsquo;s Division of
+    Biomedical Physics doing regulatory science research in the field of MRI
+    safety and conducting pre-market regulatory review in the same specialty
+    area. Before that I worked in astronomy in the field of supernova lightcurve
+    classification for eventual use in the LSST alert stream.
+  </p>
+
+  <p>I write here about MRI physics, regulatory science, and things I build.</p>
+
+  <h2>Recent writing</h2>
+
+  {
+    recentPosts.length > 0 ? (
+      <>
+        <PostList posts={recentPosts} headingLevel={3} />
+        <p>
+          <a href="/blog/">All posts &rarr;</a>
+        </p>
+      </>
+    ) : (
+      <p>No posts yet.</p>
+    )
+  }
+
+  {
+    activeLinks.length > 0 && (
+      <>
+        <h2>Elsewhere</h2>
+        <ul class="inline-list">
+          {activeLinks.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(personSchema)}
+  />
+</BaseLayout>

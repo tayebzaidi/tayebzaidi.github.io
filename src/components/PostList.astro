@@ -1,0 +1,61 @@
+---
+import { formatDate, isoDate, type Post } from '../lib/posts';
+import { projectTitleMap } from '../lib/projects';
+
+interface Props {
+  posts: Post[];
+  /**
+   * Heading level for each post title. Pick whatever keeps the surrounding
+   * page's hierarchy unbroken: h2 on the blog index (directly under the h1),
+   * h3 on the home page (nested under the "Recent writing" h2).
+   */
+  headingLevel?: 2 | 3;
+  /**
+   * Label each entry with its project. Off on a project's own page, where
+   * every entry belongs to the same project and saying so is noise.
+   */
+  showProject?: boolean;
+}
+
+const { posts, headingLevel = 2, showProject = true } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+// One query for the whole list rather than one per post.
+const titles = showProject ? await projectTitleMap() : new Map<string, string>();
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => {
+      const projectId = post.data.project?.id;
+      // Only label projects that actually published — a draft project has no
+      // page to link to.
+      const projectTitle = projectId ? titles.get(projectId) : undefined;
+
+      return (
+        <li>
+          <p class="post-meta">
+            <time datetime={isoDate(post.data.date)}>
+              {formatDate(post.data.date)}
+            </time>
+            {projectTitle && projectId && (
+              <span>
+                {' '}
+                &middot;{' '}
+                <a href={`/projects/${projectId}/`}>{projectTitle}</a>
+              </span>
+            )}
+            {post.data.tags && post.data.tags.length > 0 && (
+              <span class="tag-list"> &middot; {post.data.tags.join(', ')}</span>
+            )}
+            {post.data.draft && <span class="draft-badge">Draft</span>}
+          </p>
+          <Heading class="post-title">
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </Heading>
+          <p class="post-summary">{post.data.description}</p>
+        </li>
+      );
+    })
+  }
+</ul>

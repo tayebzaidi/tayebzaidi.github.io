@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #fdfdfc; }
+    text { fill: #1c1b19; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #14150f; }
+      text { fill: #e8e6df; }
+    }
+  </style>
+  <rect width="32" height="32" rx="6"/>
+  <text x="16" y="23" font-family="Georgia, serif" font-size="20" font-weight="600" text-anchor="middle">Z</text>
+</svg>

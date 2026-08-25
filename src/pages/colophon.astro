@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Colophon"
+  description="How this site is built, and a note on where AI was and wasn't used."
+>
+  <h1>Colophon</h1>
+
+  <p class="page-lede">
+    Notes on how this site is put together, and on where AI was and
+    wasn&rsquo;t used.
+  </p>
+
+  <h2>How it&rsquo;s built</h2>
+
+  <p>
+    A static site: <a href="https://astro.build">Astro</a> and TypeScript, with
+    hand-written CSS and content in Markdown. It builds to plain HTML and ships
+    no JavaScript to your browser &mdash; the only script tag on the site is a
+    block of structured data on the home page.
+  </p>
+
+  <p>
+    Source lives in a Git repository and deploys to GitHub Pages through GitHub
+    Actions on every push. DNS runs through Cloudflare.
+  </p>
+
+  <p>
+    There are no analytics, no trackers, and no third-party fonts or scripts of
+    any kind &mdash; nothing here phones home, and nothing you do on this page is
+    recorded. The type is whatever serif your system already has; dark mode
+    follows your operating system setting.
+  </p>
+
+  <h2>On AI</h2>
+
+  <p>
+    I used an AI coding assistant to build this site: the layout, the styles,
+    the build configuration, and the deployment workflow. I reviewed what it
+    produced and I understand how it works.
+  </p>
+
+  <p>
+    <strong>The writing is mine.</strong> Blog posts, project write-ups, and my
+    CV are written by me, not generated.
+  </p>
+</BaseLayout>

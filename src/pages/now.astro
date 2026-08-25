@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Update this date whenever you revise the page below.
+const lastUpdated = new Date('2026-08-24T00:00:00Z');
+const formatted = lastUpdated.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout
+  title="Now"
+  description="What I'm spending my time on at the moment"
+>
+  <h1>Now</h1>
+
+  <p class="page-lede">
+  </p>
+
+  <p class="post-meta">
+    Last updated <time datetime={lastUpdated.toISOString().slice(0, 10)}
+      >{formatted}</time
+    >.
+  </p>
+</BaseLayout>
