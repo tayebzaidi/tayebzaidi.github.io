@@ -9,6 +9,7 @@ const posts = await getPublishedPosts();
 <BaseLayout
   title="Blog"
   description="Posts and notes"
+  noindex={posts.length === 0}
 >
   <h1>Blog</h1>
 

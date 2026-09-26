@@ -48,18 +48,15 @@ const personSchema = {
 
   <p>I write here about MRI physics, regulatory science, and things I build.</p>
 
-  <h2>Recent writing</h2>
-
   {
-    recentPosts.length > 0 ? (
+    recentPosts.length > 0 && (
       <>
+        <h2>Recent writing</h2>
         <PostList posts={recentPosts} headingLevel={3} />
         <p>
           <a href="/blog/">All posts &rarr;</a>
         </p>
       </>
-    ) : (
-      <p>No posts yet.</p>
     )
   }
 

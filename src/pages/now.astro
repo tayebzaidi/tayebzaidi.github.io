@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { now } from '../data/now';
+import { nowHasContent } from '../lib/nav';
 
-// Update this date whenever you revise the page below.
-const lastUpdated = new Date('2026-08-24T00:00:00Z');
-const formatted = lastUpdated.toLocaleDateString('en-GB', {
+const hasContent = nowHasContent();
+const formatted = now.updated.toLocaleDateString('en-GB', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -14,15 +15,30 @@ const formatted = lastUpdated.toLocaleDateString('en-GB', {
 <BaseLayout
   title="Now"
   description="What I'm spending my time on at the moment"
+  noindex={!hasContent}
 >
   <h1>Now</h1>
 
-  <p class="page-lede">
-  </p>
+  {hasContent && now.intro && <p class="page-lede">{now.intro}</p>}
 
-  <p class="post-meta">
-    Last updated <time datetime={lastUpdated.toISOString().slice(0, 10)}
-      >{formatted}</time
-    >.
-  </p>
+  {
+    hasContent && now.items.length > 0 && (
+      <ul>
+        {now.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    hasContent && (
+      <p class="post-meta">
+        Last updated{' '}
+        <time datetime={now.updated.toISOString().slice(0, 10)}>{formatted}</time>.
+      </p>
+    )
+  }
+
+  {!hasContent && <p class="page-lede">Nothing here yet.</p>}
 </BaseLayout>
