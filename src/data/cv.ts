@@ -17,7 +17,7 @@ export const profile = {
   ],
 };
 
-export const summary = `PhD student in Biomedical Engineering at Northwestern University with a research focus on MRI safety for patients with implantable devices. My background spans physics, astronomy, and regulatory science at the FDA, and I bring a hands-on approach to research grounded in computational electromagnetics, prototyping, and experimental validation.`;
+export const summary = `PhD student in Biomedical Engineering at Northwestern University with a research focus on MRI safety for patients with implantable devices. My background spans physics, astronomy, and regulatory science at the FDA, and I bring a hands-on approach to research grounded in computational electromagnetics, prototyping, and experimental validation. Outside the lab, I enjoy teaching and mentoring, tinkering and building community at makerspaces, and running competitively.`;
 
 // ---------------------------------------------------------------------------
 // Education
@@ -27,7 +27,7 @@ export const education = [
   {
     institution: "Northwestern University",
     location: "Evanston, IL",
-    credential: "PhD Student, Department of Biomedical Engineering",
+    credential: "PhD Student in the Department of Biomedical Engineering",
     start: "2022-09",
     end: "present",
     detail: "",
@@ -38,15 +38,15 @@ export const education = [
     credential: "Post-baccalaureate Premedical Program",
     start: "2018-06",
     end: "2019-05",
-    detail: "Organic chemistry, biochemistry, and biology.",
+    detail: "Organic Chemistry, Biochemistry, and Biology",
   },
   {
     institution: "Macalester College",
     location: "St. Paul, MN",
-    credential: "B.A., Physics and Geography (Astronomy emphasis)",
+    credential: "B.A., Physics and Geography Double Major with Astronomy Emphasis",
     start: "2013-09",
     end: "2017-05",
-    detail: "Graduated with Honors from the Department of Physics.",
+    detail: "Graduated with Honors from Physics Department",
   },
 ];
 
@@ -65,10 +65,8 @@ export const experience = [
         start: "2022-09",
         end: "present",
         bullets: [
-          "Research in the laboratory of Dr. Laleh Golestanirad on the MRI safety and compatibility of active implantable medical devices.",
-          "Computational electromagnetics modelling of RF-induced heating in implanted leads.",
-          "Design and prototyping of novel metamaterial-based leads, with experimental validation of heating at 1.5 T and 3 T.",
-          "Development of AI-driven MR thermometry methods for individualised risk prediction.",
+          "Research in the laboratory of Dr. Laleh Golestanirad on MRI safety and compatibility of active implantable medical devices.",
+          "Work includes computational electromagnetics modeling of RF-induced heating, design and prototyping of novel metamaterial-based leads, experimental validation of lead heating at 1.5 T and 3 T, and development of AI-driven MR thermometry methods for individualized risk prediction.",
         ],
       },
     ],
@@ -78,17 +76,17 @@ export const experience = [
     location: "Remote",
     roles: [
       {
-        title: "MRI Safety Subject Matter Expert, US FDA / CDRH",
+        title: "MRI Safety Subject Matter Expert, US FDA/CDRH",
         start: "2022-06",
         end: "2026-02",
         bullets: [
-          "Regulatory consultant for medical device submissions on MRI compatibility, reviewing 25+ submissions per year.",
+          "Regulatory consultant for medical device submissions on MRI compatibility, reviewing 25+ device submissions per year.",
         ],
       },
     ],
   },
   {
-    org: "FDA, Division of Biomedical Physics",
+    org: "FDA Division of Biomedical Physics",
     location: "Silver Spring, MD",
     roles: [
       {
@@ -96,9 +94,8 @@ export const experience = [
         start: "2020-03",
         end: "2022-05",
         bullets: [
-          "Developed a 3D MRI scanning protocol for breast implant rupture screening.",
-          "Contributed to a project evaluating neonatal acoustic safety during MRI scans.",
-          "Served as regulatory consultant for device submissions on MRI compatibility, reviewing 25+ submissions per year.",
+          "Development of a 3D MRI scanning protocol for breast implant rupture screenings, as well as assisting on a project to evaluate neonatal acoustic safety during MRI scans.",
+          "Regulatory consultant for medical device submissions on MRI compatibility, reviewing 25+ device submissions per year.",
         ],
       },
       {
@@ -106,7 +103,7 @@ export const experience = [
         start: "2019-06",
         end: "2020-03",
         bullets: [
-          "Developed a 3D MRI scanning protocol for breast implant rupture screening, and assisted on neonatal acoustic safety evaluation during MRI.",
+          "Development of an MRI 3D scanning protocol for breast implant rupture screenings, as well as assisting on a project to evaluate neonatal acoustic safety during MRI scans.",
         ],
       },
       {
@@ -114,8 +111,7 @@ export const experience = [
         start: "2017-09",
         end: "2018-05",
         bullets: [
-          "Continued neurostimulator research begun as a guest researcher.",
-          "Investigated MRI heating effects on stents through electromagnetic simulation and physical testing.",
+          "Continuation of neurostimulator research from time as guest researcher, as well as investigation of MRI heating effects on stents through electromagnetic simulations and physical testing.",
         ],
       },
       {
@@ -123,7 +119,7 @@ export const experience = [
         start: "2017-06",
         end: "2017-08",
         bullets: [
-          "Tested neurostimulators under Electronic Article Surveillance (EAS) systems to characterise their impact on device malfunction.",
+          "Testing neurostimulators under the effects of Electronic Article Surveillance (EAS) systems to understand their impact on device malfunctions.",
         ],
       },
     ],
@@ -133,12 +129,12 @@ export const experience = [
     location: "Tucson, AZ",
     roles: [
       {
-        title: "Astronomy Research Experience for Undergraduates (REU)",
+        title: "Astronomy Research Experience for Undergraduates (REU) student",
         start: "2015-06",
         end: "2015-08",
         bullets: [
           "Worked on the Python implementation of the ANTARES pipeline for analysis of upcoming LSST survey data.",
-          "Developed a system for classifying supernovae from photometric light curves.",
+          "Developed a system for classification of supernovae based upon photometric light curves.",
         ],
       },
     ],
@@ -148,17 +144,17 @@ export const experience = [
     location: "St. Paul, MN",
     roles: [
       {
-        title: "Manager, Public Observing",
+        title: "Public Observing",
         start: "2014-09",
         end: "2017-05",
-        bullets: ["Ran the Macalester Observatory during public observing nights."],
+        bullets: ["Worked as manager of the Macalester Observatory during Public Observing nights."],
       },
       {
         title: "Astronomy Research Assistant",
         start: "2014-09",
         end: "2015-05",
         bullets: [
-          "Analysed VLA observations of ultra-compact high-velocity clouds to determine gas morphology.",
+          "Worked with VLA observations of UCHVCs to determine gas morphology.",
         ],
       },
     ],
@@ -424,19 +420,19 @@ export const publications = {
 
 export const awards = [
   {
-    title: "Magna Cum Laude Merit Award",
+    title: "ISMRM Magna Cum Laude Merit Award",
     body: "33rd Annual Meeting of the International Society for Magnetic Resonance in Medicine",
     year: 2025,
   },
   {
     title: "Toolbox Award",
-    body: "FDA Division of Biomedical Physics — for exceptional teamwork and collaboration in the Electromagnetic Compatibility and MRI (EMC-MRI) research programs",
+    body: "For the Demonstration of Exceptional Teamwork and Collaboration in the Functioning of the Electromagnetic Compatibility and Magnetic Resonance Imaging (EMC-MRI) research programs (presented by Division of Biomedical Physics, FDA)",
     year: null,
   },
   {
     title:
       "Sherman W. Schultz Award for Academic Excellence and Outstanding Research in Astronomy",
-    body: "Macalester College Department of Physics",
+    body: "Presented by Macalester Physics Department",
     year: null,
   },
 ];
@@ -445,38 +441,38 @@ export const service = [
   { role: "Reviewer", body: "Journal of Magnetic Resonance Imaging", period: "" },
   {
     role: "Science Olympiad coach",
-    body: "Marie Murphy School — Crave the Wave",
+    body: "Marie Murphy School for Crave the Wave",
     period: "2022–2023",
   },
 ];
 
 export const skills = [
   {
-    group: "Programming",
+    group: "Programming Languages (in order of fluency)",
     items: ["Python", "JavaScript", "MATLAB", "R", "C/C++", "HTML/CSS"],
   },
   {
-    group: "Tools",
-    items: ["ANSYS HFSS", "ANSYS Circuit Simulator", "NI LabVIEW", "ArcGIS", "QGIS"],
+    group: "Software Tools",
+    items: ["ANSYS HFSS and Circuit Simulator", "National Instruments LabVIEW", "ArcGIS", "QGIS"],
   },
   {
     group: "Languages",
-    items: ["English (native)", "Spanish (proficient, DELE B2)"],
+    items: ["English (native language)", "Spanish (proficient, DELE B2 certified)"],
   },
 ];
 
 export const activities = [
   {
     title: "HacDC",
-    body: "President (2021–2022) and Secretary (2020–2021) of HacDC, a non-profit makerspace in Washington, DC.",
+    body: "President (2021–2022) and Secretary (2020–2021) of HacDC, a non-profit makerspace in Washington DC.",
   },
   {
     title: "ECEDHA 2022",
-    body: "Invited panelist, representing HacDC, on the present and future of making and the maker movement.",
+    body: "Invited panelist at ECEDHA 2022 as a HacDC representative on the present and future of making and the maker movement.",
   },
   {
     title: "Track and field",
-    body: "NCAA Division III athlete at Macalester College — 3rd on the all-time list in the 4×400 m relay, 9th in the 800 m.",
+    body: "Macalester D3 Track and Field Athlete: 3rd in All-Time list for 4x400 meter, 9th for 800 meter",
   },
 ];
 
