@@ -14,5 +14,7 @@ pnpm-debug.log*
 .env.production
 # macOS
 .DS_Store
+# Windows download markers, created when copying files in from Windows
+*:Zone.Identifier
 # local scratch notes, never published and never committed
 scratch
