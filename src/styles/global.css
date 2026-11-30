@@ -231,6 +231,26 @@ img {
   height: auto;
 }
 
+/* Homepage: headshot beside the name. Wraps to a stack on narrow screens. */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-block-end: var(--space-m);
+}
+
+.intro h1 {
+  margin-block-end: 0;
+}
+
+.headshot {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

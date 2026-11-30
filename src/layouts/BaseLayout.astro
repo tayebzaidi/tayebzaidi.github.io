@@ -11,6 +11,11 @@ interface Props {
   type?: 'website' | 'article';
   /** Absolute or site-relative path to a social preview image. */
   image?: string;
+  /**
+   * The image is square (e.g. a headshot). Uses X/Twitter's small square card
+   * instead of the wide one, which would crop it to a 2:1 strip.
+   */
+  imageIsSquare?: boolean;
   publishedDate?: Date;
   /** Ask search engines not to index this page (used for empty sections). */
   noindex?: boolean;
@@ -21,6 +26,7 @@ const {
   description = SITE_DESCRIPTION,
   type = 'website',
   image,
+  imageIsSquare = false,
   publishedDate,
   noindex = false,
 } = Astro.props;
@@ -83,7 +89,10 @@ const currentPath = normalize(Astro.url.pathname);
       )
     }
 
-    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+    <meta
+      name="twitter:card"
+      content={imageURL && !imageIsSquare ? 'summary_large_image' : 'summary'}
+    />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {imageURL && <meta name="twitter:image" content={imageURL} />}

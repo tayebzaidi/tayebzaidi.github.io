@@ -1,12 +1,24 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getPublishedPosts } from '../lib/posts';
 import { profile } from '../data/cv';
 import { present } from '../lib/cv';
+import headshot from '../assets/headshot.jpg';
 
 const recentPosts = (await getPublishedPosts()).slice(0, 3);
 const activeLinks = profile.links.filter((link) => present(link.url));
+
+// A JPEG copy for link previews and search engines: some preview scrapers
+// still don't read WebP. Optimising also strips the original's EXIF data.
+const previewImage = await getImage({
+  src: headshot,
+  width: 600,
+  height: 600,
+  format: 'jpg',
+});
+const previewImageURL = new URL(previewImage.src, Astro.site).href;
 
 // JSON-LD Person schema. sameAs only lists links that actually exist, so an
 // unfilled profile URL never ships as an empty string.
@@ -17,6 +29,7 @@ const personSchema = {
   email: `mailto:${profile.email}`,
   description: profile.tagline,
   url: 'https://tayebzaidi.com/',
+  image: previewImageURL,
   affiliation: {
     '@type': 'CollegeOrUniversity',
     name: 'Northwestern University',
@@ -27,8 +40,19 @@ const personSchema = {
 };
 ---
 
-<BaseLayout>
-  <h1>Tayeb Zaidi</h1>
+<BaseLayout image={previewImage.src} imageIsSquare>
+  <div class="intro">
+    <Image
+      src={headshot}
+      alt="Tayeb Zaidi"
+      width={144}
+      height={144}
+      densities={[1, 2, 3]}
+      loading="eager"
+      class="headshot"
+    />
+    <h1>Tayeb Zaidi</h1>
+  </div>
 
   <p>
     I&rsquo;m a PhD student in biomedical engineering at Northwestern, working on
