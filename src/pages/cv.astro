@@ -32,11 +32,14 @@ const publicationSections: { heading: string; id: string; items: Publication[] }
     id: 'abstracts',
     items: publications.abstracts,
   },
-].map((section) => ({
-  ...section,
-  // Sort a copy — never reorder the imported data in place.
-  items: [...section.items].sort(byYearDesc),
-}));
+]
+  // Hide sections with nothing in them (e.g. "Under review" between papers).
+  .filter((section) => section.items.length > 0)
+  .map((section) => ({
+    ...section,
+    // Sort a copy — never reorder the imported data in place.
+    items: [...section.items].sort(byYearDesc),
+  }));
 ---
 
 <BaseLayout title="CV" description={profile.tagline}>

@@ -2,6 +2,8 @@
 // Single source of truth for /cv and the homepage.
 // Edit this file; never edit the markup in cv.astro.
 
+import type { Publication } from "../lib/cv";
+
 export const profile = {
   name: "Tayeb Zaidi",
   tagline:
@@ -169,6 +171,24 @@ export const experience = [
 export const publications = {
   refereed: [
     {
+      authors:
+        "Marturano F, Zaidi T, Tummala A, Pantazopoulos P, Aronson JP, Golestanirad L, Ay I, Bonmassar G",
+      title:
+        "Fabrication and biocompatibility testing of thin-film metamaterial neurostimulation leads for magnetic resonance imaging",
+      venue: "IEEE Transactions on Biomedical Engineering (early access)",
+      year: 2026,
+      url: "https://doi.org/10.1109/TBME.2026.3723341",
+    },
+    {
+      authors:
+        "Zaidi T, Marturano F, Sanpitak P, Ullah S, Bhusal B, Tummala A, Bonmassar G, Golestanirad L",
+      title:
+        "A novel lead construct to reduce MRI-induced RF heating: construction, in vitro validation, and in vivo predictions",
+      venue: "IEEE Transactions on Biomedical Engineering (early access)",
+      year: 2026,
+      url: "https://doi.org/10.1109/TBME.2026.3713812",
+    },
+    {
       authors: "Ardeshirpour Y, Cohen ED, Seidman SJ, Taddese B, Zaidi T, Bassen H",
       title:
         "Effect of direct voltage induction by low-frequency security systems on neurostimulator lead",
@@ -227,17 +247,8 @@ export const publications = {
     },
   ],
 
-  underReview: [
-    {
-      authors:
-        "Zaidi T, Marturano F, Sanpitak P, Ullah S, Bhusal B, Tummala A, Bonmassar G, Golestanirad L",
-      title:
-        "A novel lead construct to reduce MRI-induced RF heating: construction, in vitro validation, and in vivo predictions",
-      venue: "IEEE Transactions on Biomedical Engineering (under review)",
-      year: null,
-      url: "",
-    },
-  ],
+  // Empty sections are hidden on /cv; add entries here when you submit.
+  underReview: [] as Publication[],
 
   proceedings: [
     {
