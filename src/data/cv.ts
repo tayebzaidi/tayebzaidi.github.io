@@ -8,7 +8,7 @@ export const profile = {
   name: "Tayeb Zaidi",
   tagline:
     "PhD student in biomedical engineering at Northwestern, working on MRI safety for patients with implanted devices.",
-  location: "Evanston, Illinois",
+  location: "Chicago, Illinois",
   email: "tayebzaidi@gmail.com", // consider a forwarding alias — see note in handoff
   pdf: "/cv.pdf",
   links: [

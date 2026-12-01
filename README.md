@@ -121,51 +121,95 @@ Two things to update, independently:
   filtered out
 - `CNAME`, `cv.pdf`, `favicon.svg` — copied from `public/`
 
-## One-time setup you still need to do by hand
+## Hosting and DNS
 
-None of this lives in the repo — it's account and DNS configuration.
+None of this lives in the repo. It's account and DNS configuration, recorded
+here so it can be checked or rebuilt. Both domains are registered at Namecheap.
 
-**GitHub**
+| Domain | Registrar | DNS | Purpose |
+| --- | --- | --- | --- |
+| `tayebzaidi.com` | Namecheap | Namecheap BasicDNS | The site, served by GitHub Pages |
+| `tayebzaidi.org` | Namecheap | Cloudflare (free plan) | 301 redirect to `tayebzaidi.com` |
 
-1. Create the repository as `tayebzaidi/tayebzaidi.github.io` and push `main`.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions.** This is
-   the step people miss. If Source is left on "Deploy from a branch", the
-   workflow runs green and nothing is published.
-3. Push once and check the run in the Actions tab. The first deploy also creates
-   the `github-pages` environment.
-4. **Settings → Pages → Custom domain: `tayebzaidi.com`.** GitHub reads
-   `public/CNAME` from the build, but setting it in the UI is what triggers
-   certificate issuance. Tick **Enforce HTTPS** once the certificate is issued
-   (can take a few minutes to an hour).
+### GitHub
 
-**Cloudflare DNS — tayebzaidi.com**
+- **Repo Settings → Pages → Source: GitHub Actions.** It must not be "Deploy
+  from a branch": that runs GitHub's own Jekyll build on every push alongside
+  the Astro workflow, and the Jekyll build fails. Don't "fix" that with a
+  `.nojekyll` file, which would publish the raw repo instead.
+- **Repo Settings → Pages → Custom domain: `tayebzaidi.com`**, with
+  **Enforce HTTPS** on. GitHub issues and renews the Let's Encrypt certificate
+  (covering `tayebzaidi.com` and `www`) automatically. `public/CNAME` holds the
+  same domain.
+- **Account Settings → Pages → Verified domains: `tayebzaidi.com`.** This stops
+  anyone else's GitHub Pages site from claiming the domain. It depends on the
+  `_github-pages-challenge-tayebzaidi` TXT record below; keep that record.
 
-Point the apex at GitHub Pages. Set these records **DNS-only (grey cloud)**, not
-proxied — proxying breaks GitHub's certificate issuance:
+### tayebzaidi.com: Namecheap Advanced DNS
 
-| Type | Name | Value |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `tayebzaidi.github.io` |
+| Type | Host | Value | Purpose |
+| --- | --- | --- | --- |
+| A | `@` | `185.199.108.153` | GitHub Pages |
+| A | `@` | `185.199.109.153` | GitHub Pages |
+| A | `@` | `185.199.110.153` | GitHub Pages |
+| A | `@` | `185.199.111.153` | GitHub Pages |
+| CNAME | `www` | `tayebzaidi.github.io.` | GitHub Pages (`www` redirects to the bare domain) |
+| TXT | `_github-pages-challenge-tayebzaidi` | *(value from GitHub)* | Domain verification |
+| MX | `@` | `eforward1`–`eforward5.registrar-servers.com` | Namecheap email forwarding |
+| TXT | `@` | `v=spf1 include:spf.efwd.registrar-servers.com ~all` | Namecheap email forwarding |
 
-(Verify those IPs against GitHub's current
-[Pages IP list](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
-before relying on them.)
+- The bare domain needs A records because DNS doesn't allow a CNAME there. The
+  four IPs are GitHub's shared Pages servers; check them against
+  [GitHub's docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+  if anything breaks. A single Namecheap `ALIAS @ → tayebzaidi.github.io`
+  record would also work, instead of the four A records (not as well as them).
+- In Namecheap's Host field, enter only the part before `.tayebzaidi.com`.
+  Namecheap appends the domain itself.
+- The MX and SPF records are for email forwarding (**Manage → Redirect
+  Email**). They don't affect the website; leave them in place.
+- DNSSEC is off.
 
-Once DNS resolves, set SSL/TLS mode to **Full (strict)** if you later enable
-proxying.
+### tayebzaidi.org: Cloudflare
 
-**Cloudflare — tayebzaidi.org → tayebzaidi.com**
+Namecheap's own URL redirect can't serve HTTPS (`https://tayebzaidi.org` timed
+out) and drops the path, so the `.org` uses Cloudflare instead. At Namecheap,
+**tayebzaidi.org → Nameservers** is set to **Custom DNS** with Cloudflare's
+`aitana.ns.cloudflare.com` and `ethan.ns.cloudflare.com`.
 
-On the `.org` zone, add a proxied (orange cloud) `A` record for `@` pointing at
-`192.0.2.1` — a dummy address, since a redirect rule needs a record to attach
-to — then create a **Redirect Rule**: match hostname `tayebzaidi.org` (and
-`www.tayebzaidi.org`), redirect to
-`https://tayebzaidi.com${http.request.uri.path}` with status **301**, preserving
-the query string.
+**DNS → Records**
+
+| Type | Name | Value | Proxy |
+| --- | --- | --- | --- |
+| A | `tayebzaidi.org` | `162.255.119.23` | Proxied (orange cloud) |
+| A | `www` | `162.255.119.23` | Proxied (orange cloud) |
+
+The address doesn't matter (it's Namecheap's old forwarder, imported during
+setup). The redirect rule answers every request at Cloudflare, so the origin is
+never contacted. What matters is **Proxied**: a grey-cloud record bypasses the
+rule. There are no email records; the `.org` has no mail.
+
+**Rules → Redirect Rules**
+
+- **When:** custom filter expression
+  `(http.host eq "tayebzaidi.org") or (http.host eq "www.tayebzaidi.org")`.
+  The field must be **Hostname**, not **URI Full**, which never matches a bare
+  hostname.
+- **Then:** Dynamic, `concat("https://tayebzaidi.com", http.request.uri.path)`,
+  **301**, **Preserve query string** on.
+
+Result: `http(s)://(www.)tayebzaidi.org/<path>?<query>` →
+`https://tayebzaidi.com/<path>?<query>`. Cloudflare issues the `.org`
+certificate itself.
+
+### Checking it
+
+```bash
+dig +short tayebzaidi.com                   # the four 185.199.x.153 addresses
+dig +short www.tayebzaidi.com               # tayebzaidi.github.io + those addresses
+dig +short NS tayebzaidi.org                # aitana/ethan.ns.cloudflare.com
+curl -sI http://tayebzaidi.com/ | grep -iE '^(HTTP|location)'       # 301 → https://tayebzaidi.com/
+curl -sI https://tayebzaidi.org/cv/ | grep -iE '^(HTTP|location)'   # 301 → https://tayebzaidi.com/cv/
+```
 
 ## Upgrading, later
 
